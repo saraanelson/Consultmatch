@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConsultMatch - Find Perfect Consulting Proposals with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 1s ease-out 0.4s both;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: white;
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* AI Matching Section */
+        .ai-matching {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .matching-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .matching-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .matching-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+
+        /* Results Section */
+        .results {
+            background: white;
+            padding: 80px 0;
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .proposal-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .proposal-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .proposal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .proposal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .match-score {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .proposal-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .proposal-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .proposal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .matching-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">ConsultMatch</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button">Start Matching</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Perfect Consulting Proposals with AI</h1>
+                    <p>Connect your boutique consulting firm with ideal projects through intelligent matching. Our AI analyzes your expertise and interests to surface the most relevant opportunities.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToMatching()">Start Free Trial</button>
+                        <button class="btn-secondary">Watch Demo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Intelligent Proposal Discovery</h2>
+                    <p>Our AI-powered platform understands your consulting expertise and matches you with the most relevant opportunities in real-time.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Smart Matching Algorithm</h3>
+                        <p>Advanced AI analyzes your firm's capabilities, past projects, and preferences to identify proposals with the highest win probability and best fit.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Real-time Notifications</h3>
+                        <p>Get instant alerts when new proposals match your criteria. Never miss a perfect opportunity again with our intelligent notification system.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Detailed Analytics</h3>
+                        <p>Track your proposal success rates, analyze market trends, and optimize your bidding strategy with comprehensive performance insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Advanced Filtering</h3>
+                        <p>Refine your search with powerful filters including budget range, industry, project duration, client type, and geographic location.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Client Insights</h3>
+                        <p>Access detailed client profiles, past project history, payment patterns, and working style preferences to improve your proposals.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Success Optimization</h3>
+                        <p>Learn from successful bids with AI-powered recommendations for improving your proposal win rates and client relationships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-matching" id="how-it-works">
+            <div class="container">
+                <div class="matching-container">
+                    <div class="matching-content">
+                        <h2>Tell Us About Your Consulting Firm</h2>
+                        <p>Answer a few quick questions about your expertise, interests, and preferences. Our AI will use this information to curate a personalized feed of relevant consulting opportunities that match your firm's unique capabilities and goals.</p>
+                        <p>The more detailed your responses, the better we can match you with high-quality proposals that align with your business objectives and increase your win probability.</p>
+                    </div>
+                    <div class="matching-form">
+                        <form id="matchingForm">
+                            <div class="form-group">
+                                <label for="firmSize">Firm Size</label>
+                                <select id="firmSize" name="firmSize">
+                                    <option value="">Select firm size</option>
+                                    <option value="solo">Solo practitioner (1)</option>
+                                    <option value="small">Small team (2-10)</option>
+                                    <option value="medium">Medium firm (11-50)</option>
+                                    <option value="large">Large boutique (50+)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="experience">Years of Experience</label>
+                                <select id="experience" name="experience">
+                                    <option value="">Select experience level</option>
+                                    <option value="1-3">1-3 years</option>
+                                    <option value="4-7">4-7 years</option>
+                                    <option value="8-15">8-15 years</option>
+                                    <option value="15+">15+ years</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Primary Expertise Areas</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="strategy" name="expertise" value="strategy">
+                                        <label for="strategy">Strategy</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="operations" name="expertise" value="operations">
+                                        <label for="operations">Operations</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="technology" name="expertise" value="technology">
+                                        <label for="technology">Technology</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="finance" name="expertise" value="finance">
+                                        <label for="finance">Finance</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="hr" name="expertise" value="hr">
+                                        <label for="hr">Human Resources</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="marketing" name="expertise" value="marketing">
+                                        <label for="marketing">Marketing</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Preferred Industries</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="healthcare" name="industries" value="healthcare">
+                                        <label for="healthcare">Healthcare</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="financial" name="industries" value="financial">
+                                        <label for="financial">Financial Services</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="retail" name="industries" value="retail">
+                                        <label for="retail">Retail</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="manufacturing" name="industries" value="manufacturing">
+                                        <label for="manufacturing">Manufacturing</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="nonprofit" name="industries" value="nonprofit">
+                                        <label for="nonprofit">Non-profit</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="government" name="industries" value="government">
+                                        <label for="government">Government</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budgetRange">Preferred Project Budget Range</label>
+                                <select id="budgetRange" name="budgetRange">
+                                    <option value="">Select budget range</option>
+                                    <option value="10k-25k">$10K - $25K</option>
+                                    <option value="25k-50k">$25K - $50K</option>
+                                    <option value="50k-100k">$50K - $100K</option>
+                                    <option value="100k-250k">$100K - $250K</option>
+                                    <option value="250k+">$250K+</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Geographic Preference</label>
+                                <select id="location" name="location">
+                                    <option value="">Select preference</option>
+                                    <option value="local">Local only</option>
+                                    <option value="regional">Regional</option>
+                                    <option value="national">National</option>
+                                    <option value="remote">Remote work preferred</option>
+                                    <option value="any">No preference</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="additionalInfo">Additional Requirements or Preferences</label>
+                                <textarea id="additionalInfo" name="additionalInfo" placeholder="Tell us about any specific requirements, certifications, or unique value propositions..."></textarea>
+                            </div>
+
+                            <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Find Matching Proposals</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="container">
+                <div class="spinner"></div>
+                <h3>AI is analyzing your preferences...</h3>
+                <p>Finding the perfect consulting proposals for your firm</p>
+            </div>
+        </div>
+
+        <section class="results" id="results">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Your Personalized Matches</h2>
+                    <p>Based on your preferences, here are the most relevant consulting opportunities</p>
+                </div>
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ConsultMatch</h3>
+                    <p>Connecting boutique consulting firms with perfect opportunities through intelligent AI matching.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">API</a>
+                    <a href="#">Security</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Blog</a>
+                    <a href="#">Case Studies</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Community</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ConsultMatch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+        <!-- Filter Section -->
+        .filter-section {
+            background: white;
+            padding: 2rem 0;
+            border-bottom: 1px solid #e1e5e9;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            display: none;
+        }
+
+        .filter-section.active {
+            display: block;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group select {
+            padding: 0.5rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .reset-filters {
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #e1e5e9;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .reset-filters:hover {
+            background: #e9ecef;
+        }
+
+        .results-count {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Proposal Actions */
+        .proposal-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-small {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary-small:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary-small {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary-small:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+
+        .btn-outline:hover {
+            background: #f8f9fa;
+        }
+
+        /* Enhanced Form Validation */
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+
+        .notification.error {
+            background: linear-gradient(45deg, #dc3545, #e74c3c);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .progress-step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background: #667eea;
+            transform: scale(1.2);
+        }
+
+        .progress-step.completed {
+            background: #28a745;
+        }
+
+        /* Modal for proposal details */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            margin: 20px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">ConsultMatch</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToMatching()">Start Matching</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Perfect Consulting Proposals with AI</h1>
+                    <p>Connect your boutique consulting firm with ideal projects through intelligent matching. Our AI analyzes your expertise and interests to surface the most relevant opportunities.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToMatching()">Start Free Trial</button>
+                        <button class="btn-secondary" onclick="showDemo()">Watch Demo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Intelligent Proposal Discovery</h2>
+                    <p>Our AI-powered platform understands your consulting expertise and matches you with the most relevant opportunities in real-time.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Smart Matching Algorithm</h3>
+                        <p>Advanced AI analyzes your firm's capabilities, past projects, and preferences to identify proposals with the highest win probability and best fit.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Real-time Notifications</h3>
+                        <p>Get instant alerts when new proposals match your criteria. Never miss a perfect opportunity again with our intelligent notification system.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Detailed Analytics</h3>
+                        <p>Track your proposal success rates, analyze market trends, and optimize your bidding strategy with comprehensive performance insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Advanced Filtering</h3>
+                        <p>Refine your search with powerful filters including budget range, industry, project duration, client type, and geographic location.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Client Insights</h3>
+                        <p>Access detailed client profiles, past project history, payment patterns, and working style preferences to improve your proposals.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Success Optimization</h3>
+                        <p>Learn from successful bids with AI-powered recommendations for improving your proposal win rates and client relationships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-matching" id="how-it-works">
+            <div class="container">
+                <div class="matching-container">
+                    <div class="matching-content">
+                        <h2>Tell Us About Your Consulting Firm</h2>
+                        <p>Answer a few quick questions about your expertise, interests, and preferences. Our AI will use this information to curate a personalized feed of relevant consulting opportunities that match your firm's unique capabilities and goals.</p>
+                        <p>The more detailed your responses, the better we can match you with high-quality proposals that align with your business objectives and increase your win probability.</p>
+                        
+                        <div class="progress-indicator">
+                            <div class="progress-step active" id="step1"></div>
+                            <div class="progress-step" id="step2"></div>
+                            <div class="progress-step" id="step3"></div>
+                            <div class="progress-step" id="step4"></div>
+                        </div>
+                    </div>
+                    <div class="matching-form">
+                        <form id="matchingForm">
+                            <div class="form-group">
+                                <label for="firmSize">Firm Size *</label>
+                                <select id="firmSize" name="firmSize" required>
+                                    <option value="">Select firm size</option>
+                                    <option value="solo">Solo practitioner (1)</option>
+                                    <option value="small">Small team (2-10)</option>
+                                    <option value="medium">Medium firm (11-50)</option>
+                                    <option value="large">Large boutique (50+)</option>
+                                </select>
+                                <div class="error-message">Please select your firm size</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="experience">Years of Experience *</label>
+                                <select id="experience" name="experience" required>
+                                    <option value="">Select experience level</option>
+                                    <option value="1-3">1-3 years</option>
+                                    <option value="4-7">4-7 years</option>
+                                    <option value="8-15">8-15 years</option>
+                                    <option value="15+">15+ years</option>
+                                </select>
+                                <div class="error-message">Please select your experience level</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Primary Expertise Areas * (Select at least one)</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="strategy" name="expertise" value="strategy">
+                                        <label for="strategy">Strategy</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="operations" name="expertise" value="operations">
+                                        <label for="operations">Operations</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="technology" name="expertise" value="technology">
+                                        <label for="technology">Technology</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="finance" name="expertise" value="finance">
+                                        <label for="finance">Finance</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="hr" name="expertise" value="hr">
+                                        <label for="hr">Human Resources</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="marketing" name="expertise" value="marketing">
+                                        <label for="marketing">Marketing</label>
+                                    </div>
+                                </div>
+                                <div class="error-message">Please select at least one expertise area</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Preferred Industries (Select at least one)</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="healthcare" name="industries" value="healthcare">
+                                        <label for="healthcare">Healthcare</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="financial" name="industries" value="financial">
+                                        <label for="financial">Financial Services</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="retail" name="industries" value="retail">
+                                        <label for="retail">Retail</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="manufacturing" name="industries" value="manufacturing">
+                                        <label for="manufacturing">Manufacturing</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="nonprofit" name="industries" value="nonprofit">
+                                        <label for="nonprofit">Non-profit</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="government" name="industries" value="government">
+                                        <label for="government">Government</label>
+                                    </div>
+                                </div>
+                                <div class="error-message">Please select at least one industry</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budgetRange">Preferred Project Budget Range *</label>
+                                <select id="budgetRange" name="budgetRange" required>
+                                    <option value="">Select budget range</option>
+                                    <option value="10k-25k">$10K - $25K</option>
+                                    <option value="25k-50k">$25K - $50K</option>
+                                    <option value="50k-100k">$50K - $100K</option>
+                                    <option value="100k-250k">$100K - $250K</option>
+                                    <option value="250k+">$250K+</option>
+                                </select>
+                                <div class="error-message">Please select a budget range</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Geographic Preference *</label>
+                                <select id="location" name="location" required>
+                                    <option value="">Select preference</option>
+                                    <option value="local">Local only</option>
+                                    <option value="regional">Regional</option>
+                                    <option value="national">National</option>
+                                    <option value="remote">Remote work preferred</option>
+                                    <option value="any">No preference</option>
+                                </select>
+                                <div class="error-message">Please select a geographic preference</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="additionalInfo">Additional Requirements or Preferences</label>
+                                <textarea id="additionalInfo" name="additionalInfo" placeholder="Tell us about any specific requirements, certifications, or unique value propositions..."></textarea>
+                            </div>
+
+                            <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Find Matching Proposals</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="container">
+                <div class="spinner"></div>
+                <h3>AI is analyzing your preferences...</h3>
+                <p>Finding the perfect consulting proposals for your firm</p>
+            </div>
+        </div>
+
+        <section class="filter-section" id="filterSection">
+            <div class="container">
+                <div class="filter-controls">
+                    <span class="results-count" id="resultsCount">Showing 0 proposals</span>
+                    <div class="filter-group">
+                        <label>Sort by:</label>
+                        <select id="sortBy" onchange="applySorting()">
+                            <option value="match">Best Match</option>
+                            <option value="budget-high">Budget: High to Low</option>
+                            <option value="budget-low">Budget: Low to High</option>
+                            <option value="duration">Duration</option>
+                            <option value="recent">Most Recent</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Budget:</label>
+                        <select id="budgetFilter" onchange="applyFilters()">
+                            <option value="">All Budgets</option>
+                            <option value="10k-25k">$10K - $25K</option>
+                            <option value="25k-50k">$25K - $50K</option>
+                            <option value="50k-100k">$50K - $100K</option>
+                            <option value="100k-250k">$100K - $250K</option>
+                            <option value="250k+">$250K+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Industry:</label>
+                        <select id="industryFilter" onchange="applyFilters()">
+                            <option value="">All Industries</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="financial">Financial Services</option>
+                            <option value="retail">Retail</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="nonprofit">Non-profit</option>
+                            <option value="government">Government</option>
+                        </select>
+                    </div>
+                    <button class="reset-filters" onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="results" id="results">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Your Personalized Matches</h2>
+                    <p>Based on your preferences, here are the most relevant consulting opportunities</p>
+                </div>
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for proposal details -->
+    <div class="modal" id="proposalModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ConsultMatch</h3>
+                    <p>Connecting boutique consulting firms with perfect opportunities through intelligent AI matching.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">API</a>
+                    <a href="#">Security</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Blog</a>
+                    <a href="#">Case Studies</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Community</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ConsultMatch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let allProposals = [];
+        let filteredProposals = [];
+        let userPreferences = {};
+        let savedProposals = new Set();
+        
+        // Sample proposal data
+        const proposalDatabase = [
+            {
+                id: 1,
+                title: "Digital Transformation Strategy for Regional Healthcare Network",
+                client: "MediCare Regional",
+                budget: "$150,000 - $200,000",
+                budgetRange: "100k-250k",
+                budgetMin: 150000,
+                duration: "6 months",
+                industry: "healthcare",
+                location: "Regional",
+                postedDate: "2025-01-20",
+                description: "Seeking experienced consultants to develop and implement a comprehensive digital transformation strategy for our 12-hospital network. Focus on patient experience optimization, operational efficiency, and technology integration.",
+                requirements: "5+ years healthcare consulting experience, proven track record in digital transformation, experience with EHR systems",
+                tags: ["Healthcare", "Strategy", "Technology", "Operations"],
+                expertise: ["strategy", "technology", "operations"],
+                clientRating: 4.8,
+                pastProjects: 23,
+                responseRate: "95%"
+            },
+            {
+                id: 2,
+                title: "Financial Services Regulatory Compliance Assessment",
+                client: "First National Bank",
+                budget: "$75,000 - $100,000",
+                budgetRange: "50k-100k",
+                budgetMin: 75000,
+                duration: "3 months",
+                industry: "financial",
+                location: "National",
+                postedDate: "2025-01-18",
+                description: "Need boutique consulting firm to conduct thorough compliance assessment and develop remediation plan for new regulatory requirements. Strong financial services background required.",
+                requirements: "CPA or similar certification preferred, 7+ years financial services experience, regulatory compliance expertise",
+                tags: ["Financial Services", "Finance", "Compliance", "Risk Management"],
+                expertise: ["finance"],
+                clientRating: 4.6,
+                pastProjects: 15,
+                responseRate: "88%"
+            },
+            {
+                id: 3,
+                title: "Supply Chain Optimization for Manufacturing Company",
+                client: "TechManufacturing Corp",
+                budget: "$120,000 - $180,000",
+                budgetRange: "100k-250k",
+                budgetMin: 120000,
+                duration: "4 months",
+                industry: "manufacturing",
+                location: "Regional",
+                postedDate: "2025-01-15",
+                description: "Looking for operations consulting expertise to streamline our supply chain processes, reduce costs by 15%, and improve delivery times. Manufacturing industry experience preferred.",
+                requirements: "Supply chain management experience, lean manufacturing knowledge, data analysis skills",
+                tags: ["Manufacturing", "Operations", "Supply Chain", "Process Improvement"],
+                expertise: ["operations"],
+                clientRating: 4.7,
+                pastProjects: 31,
+                responseRate: "92%"
+            },
+            {
+                id: 4,
+                title: "Marketing Strategy & Brand Repositioning",
+                client: "GreenRetail Solutions",
+                budget: "$80,000 - $120,000",
+                budgetRange: "50k-100k",
+                budgetMin: 80000,
+                duration: "5 months",
+                industry: "retail",
+                location: "National",
+                postedDate: "2025-01-12",
+                description: "Retail company seeking strategic marketing consultants to redefine brand positioning, develop go-to-market strategy, and create comprehensive marketing campaigns for sustainable products.",
+                requirements: "Brand strategy experience, sustainability marketing knowledge, retail industry background",
+                tags: ["Retail", "Marketing", "Strategy", "Brand Development"],
+                expertise: ["marketing", "strategy"],
+                clientRating: 4.4,
+                pastProjects: 19,
+                responseRate: "79%"
+            },
+            {
+                id: 5,
+                title: "HR Digital Transformation & Culture Change",
+                client: "Innovation Tech Inc",
+                budget: "$90,000 - $130,000",
+                budgetRange: "50k-100k",
+                budgetMin: 90000,
+                duration: "6 months",
+                industry: "technology",
+                location: "Remote",
+                postedDate: "2025-01-10",
+                description: "Fast-growing tech company needs HR consulting to implement new HRIS system, redesign performance management, and foster innovative culture across remote teams.",
+                requirements: "HR transformation experience, change management expertise, remote team management",
+                tags: ["Technology", "Human Resources", "Change Management", "Remote Work"],
+                expertise: ["hr", "technology"],
+                clientRating: 4.9,
+                pastProjects: 8,
+                responseRate: "96%",
+                source: "Upwork"
+            },
+            {
+                id: 6,
+                title: "Non-Profit Strategic Planning & Fundraising",
+                client: "Community Health Foundation",
+                budget: "$45,000 - $65,000",
+                budgetRange: "25k-50k",
+                budgetMin: 45000,
+                duration: "4 months",
+                industry: "nonprofit",
+                location: "Local",
+                postedDate: "2025-01-08",
+                description: "Regional health foundation seeking consultants for comprehensive strategic planning process and fundraising strategy development to expand community health programs.",
+                requirements: "Non-profit experience, strategic planning expertise, fundraising knowledge",
+                tags: ["Non-profit", "Strategy", "Fundraising", "Healthcare"],
+                expertise: ["strategy"],
+                clientRating: 4.5,
+                pastProjects: 12,
+                responseRate: "85%",
+                source: "Freelancer"
+            },
+            {
+                id: 7,
+                title: "Government Digital Services Modernization",
+                client: "City of San Diego",
+                budget: "$200,000 - $300,000",
+                budgetRange: "250k+",
+                budgetMin: 200000,
+                duration: "8 months",
+                industry: "government",
+                location: "Local",
+                postedDate: "2025-01-05",
+                description: "Municipal government seeking consulting services to modernize citizen-facing digital services, improve online portals, and enhance digital accessibility compliance.",
+                requirements: "Government consulting experience, digital transformation expertise, accessibility compliance knowledge",
+                tags: ["Government", "Technology", "Digital Services", "Accessibility"],
+                expertise: ["technology", "operations"],
+                clientRating: 4.2,
+                pastProjects: 27,
+                responseRate: "71%",
+                source: "Sam.gov"
+            },
+            {
+                id: 8,
+                title: "Financial Planning & Investment Strategy for Startup",
+                client: "EcoTech Innovations",
+                budget: "$35,000 - $50,000",
+                budgetRange: "25k-50k",
+                budgetMin: 35000,
+                duration: "3 months",
+                industry: "technology",
+                location: "Remote",
+                postedDate: "2025-01-03",
+                description: "Early-stage startup in clean technology sector needs comprehensive financial planning and investment strategy consulting to prepare for Series A funding round.",
+                requirements: "Startup experience, financial modeling expertise, venture capital knowledge",
+                tags: ["Finance", "Startup", "Investment", "Clean Tech"],
+                expertise: ["finance", "strategy"],
+                clientRating: 4.1,
+                pastProjects: 5,
+                responseRate: "67%",
+                source: "Toptal"
+            },
+            {
+                id: 9,
+                title: "Retail Store Operations Optimization",
+                client: "Fashion Forward Boutiques",
+                budget: "$65,000 - $95,000",
+                budgetRange: "50k-100k",
+                budgetMin: 65000,
+                duration: "5 months",
+                industry: "retail",
+                location: "Regional",
+                postedDate: "2025-01-01",
+                description: "Multi-location fashion retailer seeking operations consultants to optimize inventory management, improve customer experience, and streamline store operations across 15 locations.",
+                requirements: "Retail operations experience, inventory management expertise, customer experience design",
+                tags: ["Retail", "Operations", "Inventory", "Customer Experience"],
+                expertise: ["operations"],
+                clientRating: 4.6,
+                pastProjects: 22,
+                responseRate: "89%",
+                source: "Guru"
+            },
+            {
+                id: 10,
+                title: "Healthcare Data Analytics & Reporting System",
+                client: "Regional Medical Group",
+                budget: "$110,000 - $160,000",
+                budgetRange: "100k-250k",
+                budgetMin: 110000,
+                duration: "6 months",
+                industry: "healthcare",
+                location: "National",
+                postedDate: "2024-12-28",
+                description: "Medical practice group needs consulting expertise to implement advanced analytics platform for patient outcomes tracking, operational efficiency metrics, and regulatory reporting.",
+                requirements: "Healthcare analytics experience, HIPAA compliance knowledge, data visualization expertise",
+                tags: ["Healthcare", "Analytics", "Technology", "Compliance"],
+                expertise: ["technology", "operations"],
+                clientRating: 4.8,
+                pastProjects: 34,
+                responseRate: "93%",
+                source: "Fiverr Pro"
+            },
+            {
+                id: 11,
+                title: "Manufacturing Process Automation Strategy",
+                client: "Precision Components Ltd",
+                budget: "$180,000 - $250,000",
+                budgetRange: "100k-250k",
+                budgetMin: 180000,
+                duration: "7 months",
+                industry: "manufacturing",
+                location: "Regional",
+                postedDate: "2024-12-25",
+                description: "Specialized manufacturing company seeks consultants to develop automation strategy, select appropriate technologies, and manage implementation of robotic process automation.",
+                requirements: "Manufacturing automation experience, robotics knowledge, project management expertise",
+                tags: ["Manufacturing", "Automation", "Technology", "Process Improvement"],
+                expertise: ["technology", "operations"],
+                clientRating: 4.7,
+                pastProjects: 18,
+                responseRate: "84%",
+                source: "Catalant"
+            },
+            {
+                id: 12,
+                title: "Corporate Training & Development Program",
+                client: "Global Consulting Corp",
+                budget: "$85,000 - $125,000",
+                budgetRange: "50k-100k",
+                budgetMin: 85000,
+                duration: "4 months",
+                industry: "professional services",
+                location: "National",
+                postedDate: "2024-12-22",
+                description: "International consulting firm needs expertise in designing and implementing comprehensive leadership development program for mid-level managers across multiple offices.",
+                requirements: "Training design experience, leadership development expertise, corporate learning platforms",
+                tags: ["Human Resources", "Training", "Leadership", "Professional Services"],
+                expertise: ["hr"],
+                clientRating: 4.5,
+                pastProjects: 29,
+                responseRate: "87%",
+                source: "GLG"
+            }
+        ];
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = ['firmSize', 'experience', 'budgetRange', 'location'];
+            
+            // Clear previous errors
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+            
+            // Check required select fields
+            requiredFields.forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                if (!field.value) {
+                    field.closest('.form-group').classList.add('error');
+                    isValid = false;
+                }
+            });
+            
+            // Check expertise checkboxes
+            const expertiseChecked = document.querySelectorAll('input[name="expertise"]:checked').length > 0;
+            if (!expertiseChecked) {
+                document.querySelector('input[name="expertise"]').closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+            
+            // Check industry checkboxes
+            const industriesChecked = document.querySelectorAll('input[name="industries"]:checked').length > 0;
+            if (!industriesChecked) {
+                document.querySelector('input[name="industries"]').closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        // Progress indicator update
+        function updateProgress(step) {
+            document.querySelectorAll('.progress-step').forEach((stepEl, index) => {
+                stepEl.classList.remove('active', 'completed');
+                if (index < step - 1) {
+                    stepEl.classList.add('completed');
+                } else if (index === step - 1) {
+                    stepEl.classList.add('active');
+                }
+            });
+        }
+
+        // Calculate match score based on preferences
+        function calculateMatchScore(proposal, preferences) {
+            let score = 50; // Base score
+            
+            // Industry match (25 points)
+            if (preferences.industries.includes(proposal.industry)) {
+                score += 25;
+            }
+            
+            // Expertise match (20 points)
+            const expertiseMatch = proposal.expertise.some(exp => preferences.expertise.includes(exp));
+            if (expertiseMatch) {
+                score += 20;
+            }
+            
+            // Budget range match (15 points)
+            if (proposal.budgetRange === preferences.budgetRange) {
+                score += 15;
+            }
+            
+            // Location preference (10 points)
+            if (preferences.location === 'any' || 
+                (preferences.location === 'remote' && proposal.location === 'Remote') ||
+                (preferences.location === 'local' && proposal.location === 'Local') ||
+                (preferences.location === 'regional' && ['Regional', 'Local'].includes(proposal.location)) ||
+                (preferences.location === 'national' && ['National', 'Regional', 'Local'].includes(proposal.location))) {
+                score += 10;
+            }
+            
+            // Random factor for realism (-5 to +5)
+            score += Math.floor(Math.random() * 11) - 5;
+            
+            return Math.min(100, Math.max(0, score));
+        }
+
+        // Smooth scrolling functions
+        function scrollToMatching() {
+            document.querySelector('.ai-matching').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function showDemo() {
+            showNotification('Demo video would open here - this is a functional prototype!', 'success');
+        }
+
+        // Form submission and AI matching simulation
+        document.getElementById('matchingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showNotification('Please fill out all required fields', 'error');
+                return;
+            }
+            
+            updateProgress(2);
+            
+            // Show loading state
+            document.getElementById('loading').classList.add('active');
+            document.querySelector('.ai-matching').style.display = 'none';
+            
+            // Collect form data
+            const formData = new FormData(this);
+            
+            // Get selected expertise areas
+            const expertise = Array.from(document.querySelectorAll('input[name="expertise"]:checked'))
+                .map(cb => cb.value);
+            
+            // Get selected industries
+            const industries = Array.from(document.querySelectorAll('input[name="industries"]:checked'))
+                .map(cb => cb.value);
+            
+            userPreferences = {
+                firmSize: formData.get('firmSize'),
+                experience: formData.get('experience'),
+                expertise: expertise,
+                industries: industries,
+                budgetRange: formData.get('budgetRange'),
+                location: formData.get('location'),
+                additionalInfo: formData.get('additionalInfo')
+            };
+            
+            // Simulate AI processing time
+            setTimeout(() => {
+                updateProgress(3);
+            }, 1000);
+            
+            setTimeout(() => {
+                updateProgress(4);
+                generateResults(userPreferences);
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('results').classList.add('active');
+                document.getElementById('filterSection').classList.add('active');
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                showNotification(`Found ${allProposals.length} matching proposals!`);
+            }, 3000);
+        });
+        
+        function generateResults(preferences) {
+            // Calculate match scores for all proposals
+            allProposals = proposalDatabase.map(proposal => ({
+                ...proposal,
+                matchScore: calculateMatchScore(proposal, preferences)
+            }));
+            
+            // Sort by match score
+            allProposals.sort((a, b) => b.matchScore - a.matchScore);
+            
+            filteredProposals = [...allProposals];
+            displayResults(filteredProposals);
+        }
+        
+        function displayResults(proposals) {
+            const resultsGrid = document.getElementById('resultsGrid');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            resultsCount.textContent = `Showing ${proposals.length} proposal${proposals.length !== 1 ? 's' : ''}`;
+            
+            resultsGrid.innerHTML = proposals.map(proposal => `
+                <div class="proposal-card">
+                    <div class="proposal-header">
+                        <div>
+                            <div class="proposal-title">${proposal.title}</div>
+                            <div class="proposal-meta">
+                                <span>📍 ${proposal.location}</span>
+                                <span>💰 ${proposal.budget}</span>
+                                <span>⏱️ ${proposal.duration}</span>
+                                <span>🌐 ${proposal.source}</span>
+                            </div>
+                        </div>
+                        <div class="match-score">${proposal.matchScore}% Match</div>
+                    </div>
+                    <div class="proposal-description">${proposal.description}</div>
+                    <div class="proposal-tags">
+                        ${proposal.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #f0f0f0; font-size: 0.9rem; color: #666;">
+                        <div style="display: flex; justify-content: between; gap: 1rem;">
+                            <span>⭐ ${proposal.clientRating}/5</span>
+                            <span>📊 ${proposal.pastProjects} past projects</span>
+                            <span>📈 ${proposal.responseRate} response rate</span>
+                        </div>
+                    </div>
+                    <div class="proposal-actions">
+                        <button class="action-btn btn-primary-small" onclick="sendProposal(${proposal.id})">Send Proposal</button>
+                        <button class="action-btn btn-secondary-small" onclick="saveProposal(${proposal.id})">
+                            ${savedProposals.has(proposal.id) ? 'Saved ✓' : 'Save for Later'}
+                        </button>
+                        <button class="action-btn btn-outline" onclick="viewDetails(${proposal.id})">View Details</button>
+                        <button class="action-btn btn-outline" onclick="visitSource('${proposal.source}', ${proposal.id})">Visit ${proposal.source}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Filtering and sorting functions
+        function applyFilters() {
+            const budgetFilter = document.getElementById('budgetFilter').value;
+            const industryFilter = document.getElementById('industryFilter').value;
+            
+            filteredProposals = allProposals.filter(proposal => {
+                const budgetMatch = !budgetFilter || proposal.budgetRange === budgetFilter;
+                const industryMatch = !industryFilter || proposal.industry === industryFilter;
+                return budgetMatch && industryMatch;
+            });
+            
+            applySorting();
+        }
+        
+        function applySorting() {
+            const sortBy = document.getElementById('sortBy').value;
+            
+            filteredProposals.sort((a, b) => {
+                switch(sortBy) {
+                    case 'budget-high':
+                        return b.budgetMin - a.budgetMin;
+                    case 'budget-low':
+                        return a.budgetMin - b.budgetMin;
+                    case 'recent':
+                        return new Date(b.postedDate) - new Date(a.postedDate);
+                    case 'duration':
+                        return parseInt(a.duration) - parseInt(b.duration);
+                    case 'match':
+                    default:
+                        return b.matchScore - a.matchScore;
+                }
+            });
+            
+            displayResults(filteredProposals);
+        }
+        
+        function resetFilters() {
+            document.getElementById('budgetFilter').value = '';
+            document.getElementById('industryFilter').value = '';
+            document.getElementById('sortBy').value = 'match';
+            filteredProposals = [...allProposals];
+            applySorting();
+        }
+        
+        // Proposal action functions
+        function sendProposal(proposalId) {
+            const proposal = allProposals.find(p => p.id === proposalId);
+            showNotification(`Redirecting to ${proposal.source} to send proposal for: "${proposal.title}"`, 'success');
+            
+            // Simulate redirect to actual platform
+            setTimeout(() => {
+                const urls = {
+                    'Upwork': 'https://www.upwork.com',
+                    'Freelancer': 'https://www.freelancer.com',
+                    'Guru': 'https://www.guru.com',
+                    'Toptal': 'https://www.toptal.com',
+                    'Fiverr Pro': 'https://www.fiverr.com/pro',
+                    'Sam.gov': 'https://sam.gov',
+                    'Catalant': 'https://www.catalant.com',
+                    'GLG': 'https://www.glg.it'
+                };
+                
+                if (urls[proposal.source]) {
+                    window.open(urls[proposal.source], '_blank');
+                }
+            }, 1000);
+        }
+        
+        function saveProposal(proposalId) {
+            if (savedProposals.has(proposalId)) {
+                savedProposals.delete(proposalId);
+                showNotification('Proposal removed from saved list', 'success');
+            } else {
+                savedProposals.add(proposalId);
+                showNotification('Proposal saved for later review', 'success');
+            }
+            displayResults(filteredProposals);
+        }
+        
+        function viewDetails(proposalId) {
+            const proposal = allProposals.find(p => p.id === proposalId);
+            const modal = document.getElementById('proposalModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <h2>${proposal.title}</h2>
+                <div style="margin: 1rem 0; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div><strong>Client:</strong> ${proposal.client}</div>
+                        <div><strong>Budget:</strong> ${proposal.budget}</div>
+                        <div><strong>Duration:</strong> ${proposal.duration}</div>
+                        <div><strong>Location:</strong> ${proposal.location}</div>
+                        <div><strong>Source:</strong> ${proposal.source}</div>
+                        <div><strong>Posted:</strong> ${proposal.postedDate}</div>
+                        <div><strong>Match Score:</strong> ${proposal.matchScore}%</div>
+                    </div>
+                </div>
+                
+                <h3>Project Description</h3>
+                <p>${proposal.description}</p>
+                
+                <h3>Requirements</h3>
+                <p>${proposal.requirements}</p>
+                
+                <h3>Client Information</h3>
+                <div style="display: flex; gap: 2rem; margin: 1rem 0;">
+                    <span>⭐ ${proposal.clientRating}/5 rating</span>
+                    <span>📊 ${proposal.pastProjects} past projects</span>
+                    <span>📈 ${proposal.responseRate} response rate</span>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="cta-button" onclick="sendProposal(${proposal.id}); closeModal();" style="margin-right: 1rem;">
+                        Send Proposal on ${proposal.source}
+                    </button>
+                    <button class="btn-secondary" onclick="saveProposal(${proposal.id})" style="margin-right: 1rem;">
+                        ${savedProposals.has(proposal.id) ? 'Remove from Saved' : 'Save for Later'}
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+        
+        function visitSource(source, proposalId) {
+            const urls = {
+                'Upwork': 'https://www.upwork.com',
+                'Freelancer': 'https://www.freelancer.com',
+                'Guru': 'https://www.guru.com',
+                'Toptal': 'https://www.toptal.com',
+                'Fiverr Pro': 'https://www.fiverr.com/pro',
+                'Sam.gov': 'https://sam.gov',
+                'Catalant': 'https://www.catalant.com',
+                'GLG': 'https://www.glg.it'
+            };
+            
+            showNotification(`Opening ${source} in new tab`, 'success');
+            
+            if (urls[source]) {
+                window.open(urls[source], '_blank');
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('proposalModal').classList.remove('active');
+        }
+        
+        // Modal close on outside click
+        document.getElementById('proposalModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Navigation smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add some interactivity to form fields
+        document.querySelectorAll('select, input').forEach(field => {
+            field.addEventListener('change', function() {
+                this.closest('.form-group').classList.remove('error');
+            });
+        });
+        
+        // Add loading states to buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.type !== 'submit') {
+                    this.style.opacity = '0.7';
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                    }, 200);
+                }
+            });
+        });
